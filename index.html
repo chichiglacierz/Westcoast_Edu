@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WestCoast Education</title>
+    <link rel="stylesheet" href="site.css" />
+    <script src="storage.js" defer></script>
+    <script src="dom.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <a class="logo" href="#home">WestCoast Education</a>
+      <nav>
+        <a href="#home">Start</a><a href="#courses">Kurser</a
+        ><a href="#admin">Admin</a>
+      </nav>
+    </header>
+    <main>
+      <section id="home">
+        <div class="hero">
+          <h1 class="title">Lär dig bygga för webb och mobil</h1>
+          <p>
+            I snart 40 år har vi utbildat systemutvecklare, i klassrum strax
+            norr om Göteborg eller på distans.
+          </p>
+          <a class="btn" href="#courses">Se alla kurser</a>
+        </div>
+        <h2>Aktuella och populära kurser</h2>
+        <div id="popular" class="grid"></div>
+      </section>
+
+      <section id="courses">
+        <h1 class="title">Våra kurser</h1>
+        <input
+          id="filter"
+          type="search"
+          placeholder="Sök kurs"
+          aria-label="Sök kurs"
+        />
+        <div id="course-list" class="grid"></div>
+      </section>
+
+      <section id="details"></section>
+
+      <section id="booking">
+        <h1 id="booking-title" class="title">Boka kurs</h1>
+        <form id="login-form">
+          <p>Logga in eller skapa ett konto med din e-postadress.</p>
+          <label
+            >E-postadress <input name="email" type="email" required
+          /></label>
+          <button class="btn">Fortsätt</button>
+        </form>
+        <form id="booking-form">
+          <label>Kundnamn <input name="name" required /></label>
+          <label>Faktureringsadress <input name="address" required /></label>
+          <label
+            >E-postadress <input name="email" type="email" required
+          /></label>
+          <label>Mobilnummer <input name="phone" type="tel" required /></label>
+          <label
+            >Studieform
+            <select name="mode"></select
+          ></label>
+          <button class="btn">Boka kursen</button>
+        </form>
+        <p id="message" role="status"></p>
+      </section>
+
+      <section id="admin">
+        <h1 class="title">Administration</h1>
+        <form id="course-form">
+          <h2>Lägg till kurs</h2>
+          <label>Kurstitel <input name="title" required /></label>
+          <label
+            >Kursnummer
+            <input
+              name="number"
+              pattern="[A-Za-z0-9\-]+"
+              title="Bara bokstäver A–Z, siffror och bindestreck"
+              required
+          /></label>
+          <label
+            >Antal dagar <input name="days" type="number" min="1" required
+          /></label>
+          <label
+            >Kostnad (kr) <input name="price" type="number" min="0" required
+          /></label>
+          <label>Kursstart <input name="date" type="date" required /></label>
+          <label class="check"
+            ><input type="checkbox" name="classroom" checked /> Klassrum</label
+          >
+          <label class="check"
+            ><input type="checkbox" name="distance" /> Distans</label
+          >
+          <button class="btn">Lägg till kurs</button>
+          <p id="admin-message" role="status"></p>
+        </form>
+        <h2>Bokningar per kurs</h2>
+        <div id="bookings"></div>
+      </section>
+    </main>
+  </body>
+</html>
